@@ -202,10 +202,6 @@ def load_iemocap_data(iemocap_path, sessions=None):
                     
                     utterance_id = parts[0].strip()
                     
-                    # ★★★ 添加這個過濾:只保留 improvised 對話 ★★★
-                    if 'impro' not in utterance_id.lower():
-                        continue
-                    
                     emotions = parts[1].strip().lower()
                     
                     # 提取主要情緒
@@ -257,7 +253,7 @@ def load_iemocap_data(iemocap_path, sessions=None):
     # 從字典轉換為列表
     data_list = list(data_dict.values())
     
-    print(f"總共載入 {len(data_list)} 條數據 (improvised only, 去重後)")
+    print(f"總共載入 {len(data_list)} 條數據 (improvised + scripted, 去重後)")
     
     # 統計情緒分佈
     emotion_counts = {i: 0 for i in range(len(Config.EMOTION_DICT))}

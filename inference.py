@@ -110,7 +110,7 @@ def main(args):
         text_encoder=Config.TEXT_ENCODER,
         audio_encoder=args.audio_encoder,
         embedding_dim=Config.EMBEDDING_DIM,
-        alpha_e=Config.ALPHA_E if args.model_type != "emo_clap" else None
+        alpha_e=Config.ALPHA_E_SL if args.model_type == "sl_gemo_clap" else (Config.ALPHA_E if args.model_type == "ml_gemo_clap" else None)
     )
     
     # 載入模型權重
